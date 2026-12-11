@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Common -->
+
+    <item
+        android:id="@+id/nav_dashboard"
+        android:icon="@android:drawable/ic_menu_view"
+        android:title="Dashboard" />
+
+    <!-- Admin -->
+
+    <group
+        android:id="@+id/adminMenuGroup">
+
+        <item
+            android:id="@+id/nav_teams"
+            android:icon="@android:drawable/ic_menu_myplaces"
+            android:title="Teams" />
+
+        <item
+            android:id="@+id/nav_members"
+            android:icon="@android:drawable/ic_menu_manage"
+            android:title="Members" />
+
+        <item
+            android:id="@+id/nav_tasks"
+            android:icon="@android:drawable/ic_menu_agenda"
+            android:title="All Tasks" />
+
+        <item
+            android:id="@+id/nav_reports"
+            android:icon="@android:drawable/ic_menu_info_details"
+            android:title="Reports" />
+
+    </group>
+
+    <!-- Member -->
+
+    <group
+        android:id="@+id/memberMenuGroup">
+
+        <item
+            android:id="@+id/nav_my_tasks"
+            android:icon="@android:drawable/ic_menu_agenda"
+            android:title="My Tasks" />
+
+        <item
+            android:id="@+id/nav_today"
+            android:icon="@android:drawable/ic_menu_day"
+            android:title="Today" />
+
+        <item
+            android:id="@+id/nav_week"
+            android:icon="@android:drawable/ic_menu_month"
+            android:title="This Week" />
+
+        <item
+            android:id="@+id/nav_completed"
+            android:icon="@android:drawable/ic_menu_save"
+            android:title="Completed" />
+
+    </group>
+
+    <!-- Logout -->
+
+    <item
+        android:id="@+id/nav_logout"
+        android:icon="@android:drawable/ic_lock_power_off"
+        android:title="Logout" />
+
+</menu>

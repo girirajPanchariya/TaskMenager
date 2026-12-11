@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/adminDashboardFragment">
+
+    <fragment
+        android:id="@+id/adminDashboardFragment"
+        android:name="com.cscorner.taskmenager.persentation.dashbord.AdminDashboardFragment"
+        android:label="Admin Dashboard">
+
+        <action
+            android:id="@+id/action_adminDashboard_to_teamList"
+            app:destination="@id/teamListFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/teamListFragment"
+        android:name="com.cscorner.teamtask.presentation.admin.teams.TeamListFragment"
+        android:label="Manage Teams">
+
+        <action
+            android:id="@+id/action_teamList_to_createTeam"
+            app:destination="@id/createTeamFragment" />
+
+        <action
+            android:id="@+id/action_teamList_to_teamDetails"
+            app:destination="@id/teamDetailsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/createTeamFragment"
+        android:name="com.cscorner.taskmenager.persentation.admin.teams.CreateTeamFragment"
+        android:label="Create Team" />
+
+    <fragment
+        android:id="@+id/teamDetailsFragment"
+        android:name="com.cscorner.teamtask.presentation.admin.teams.TeamDetailsFragment"
+        android:label="Team Details" />
+
+    <fragment
+        android:id="@+id/memberListFragment"
+        android:name="com.cscorner.taskmenager.persentation.admin.members.MemberListFragment"
+        android:label="Members" />
+
+    <fragment
+        android:id="@+id/addMemberFragment"
+        android:name="com.cscorner.taskmenager.persentation.admin.members.AddMemberFragment"
+        android:label="Add Member" />
+
+    <fragment
+        android:id="@+id/memberDetailsFragment"
+        android:name="com.cscorner.taskmenager.persentation.admin.members.MemberDetailsFragment"
+        android:label="Member Details" />
+
+    <fragment
+        android:id="@+id/createTaskFragment"
+        android:name="com.cscorner.taskmenager.persentation.admin.task.CreateTaskFragment"
+        android:label="Create Task" />
+
+    <fragment
+        android:id="@+id/taskListFragment"
+        android:name="com.cscorner.teamtask.presentation.admin.teams.TeamListFragment"
+        android:label="Tasks" />
+
+    <fragment
+        android:id="@+id/taskDetailsFragment"
+        android:name="com.cscorner.teamtask.presentation.admin.teams.TeamDetailsFragment"
+        android:label="Task Details" />
+
+    <fragment
+        android:id="@+id/memberDashboardFragment"
+        android:name="com.cscorner.taskmenager.persentation.dashbord.MemberDashboardFragment"
+        android:label="Member Dashboard" />
+
+    <fragment
+        android:id="@+id/myTasksFragment"
+        android:name="com.cscorner.taskmenager.persentation.admin.members.tasks.MyTasksFragment"
+        android:label="My Tasks" />
+
+</navigation>
