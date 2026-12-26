@@ -109,16 +109,16 @@ class MyTaskAdapter(
                     statuses
                 )
 
+            binding.spinnerStatus.onItemSelectedListener = null
+
             binding.spinnerStatus.adapter =
                 spinnerAdapter
 
             val position =
-                statuses.indexOf(task.status)
+                statuses.indexOf(task.status).coerceAtLeast(0)
 
-            if (position >= 0) {
-                binding.spinnerStatus
-                    .setSelection(position)
-            }
+            binding.spinnerStatus
+                .setSelection(position, false)
 
             binding.spinnerStatus
                 .setOnItemSelectedListener(
@@ -130,12 +130,11 @@ class MyTaskAdapter(
                             parent:
                             android.widget.AdapterView<*>?,
                             view: android.view.View?,
-                            position: Int,
+                            selectedPos: Int,
                             id: Long
                         ) {
-
                             val newStatus =
-                                statuses[position]
+                                statuses[selectedPos]
 
                             if (
                                 newStatus !=

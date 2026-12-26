@@ -64,14 +64,9 @@ class CreateTeamFragment : Fragment() {
         }
         val userId = sessionManager.getUserId()
 
-        if(userId  == -1){
-            Toast.makeText(requireContext(),"Session Expinre", Toast.LENGTH_SHORT).show()
-            Toast.makeText(
-                requireContext(),
-                "Team is created successfully: $name, $description",
-                Toast.LENGTH_SHORT
-            ).show()
-        return
+        if(userId == -1){
+            Toast.makeText(requireContext(), "Session expired. Please login again.", Toast.LENGTH_SHORT).show()
+            return
         }
 
         binding.btnCreateTeam.isEnabled = false
@@ -91,12 +86,12 @@ class CreateTeamFragment : Fragment() {
                 binding.btnCreateTeam.isEnabled = true
 
                 result.onSuccess {
-                    Toast.makeText(requireContext(),"Team created SuccessFully", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), "Team created successfully", Toast.LENGTH_SHORT).show()
                     findNavController().popBackStack()
 
                 }
                 result.onFailure { error->
-                    Toast.makeText(requireContext(),error.message?:"Unable to create team", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), error.message ?: "Unable to create team", Toast.LENGTH_SHORT).show()
                 }
 
             }

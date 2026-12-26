@@ -80,6 +80,22 @@ class TaskViewModel(
     }
 
 
+    fun getTasksByCreator(
+        adminId: Int
+    ): Flow<List<Task>> {
+
+        return repository.getTasksByCreator(
+            adminId
+        )
+    }
+
+
+    fun getAllTasks(): Flow<List<Task>> {
+
+        return repository.getAllTasks()
+    }
+
+
     fun updateStatus(
         taskId: Int,
         status: String

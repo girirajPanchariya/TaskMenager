@@ -38,7 +38,7 @@ class RegisterActivity : AppCompatActivity() {
             registerUser()
         }
         binding.tvLogin.setOnClickListener {
-            startActivity(Intent(this, LoginActivity::class.java))
+            finish()
         }
     }
     private fun registerUser(){

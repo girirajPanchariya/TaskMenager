@@ -34,6 +34,22 @@ class TaskRepository(
     }
 
 
+    fun getAllTasks(): Flow<List<Task>> {
+
+        return TaskDeo.getAllTasks()
+    }
+
+
+    fun getTasksByCreator(
+        adminId: Int
+    ): Flow<List<Task>> {
+
+        return TaskDeo.getTasksByCreator(
+            adminId
+        )
+    }
+
+
     fun getUserTasks(
         userId: Int
     ): Flow<List<Task>> {

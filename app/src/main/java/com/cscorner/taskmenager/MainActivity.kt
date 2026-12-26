@@ -73,8 +73,9 @@ class MainActivity : AppCompatActivity() {
                 // Members
                 R.id.nav_members -> {
 
-                    // Member screen
-                    // Add your member fragment here later.
+                    navController.navigate(
+                        R.id.memberListFragment
+                    )
 
                     closeDrawer()
                     true
@@ -83,8 +84,9 @@ class MainActivity : AppCompatActivity() {
                 // Tasks
                 R.id.nav_tasks -> {
 
-                    // Admin task list
-                    // Add task list fragment here later.
+                    navController.navigate(
+                        R.id.taskListFragment
+                    )
 
                     closeDrawer()
                     true

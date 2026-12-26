@@ -77,7 +77,9 @@ class AdminDashboardFragment : Fragment() {
 
         binding.btnManageTasks.setOnClickListener {
 
-            // Next module
+            findNavController().navigate(
+                R.id.taskListFragment
+            )
         }
         binding.logout.setOnClickListener {
 

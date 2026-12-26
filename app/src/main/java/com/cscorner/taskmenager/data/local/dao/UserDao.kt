@@ -21,6 +21,12 @@ interface UserDao {
         password: String
     ): User?
 
+    @Query("SELECT * FROM users WHERE id = :userId LIMIT 1")
+    suspend fun getUserById(userId: Int): User?
+
+    @Query("SELECT * FROM users WHERE UPPER(role) = 'MEMBER' ORDER BY name ASC")
+    fun getAllMembers(): kotlinx.coroutines.flow.Flow<List<User>>
+
     @Query("SELECT * FROM users ORDER BY id DESC")
     suspend fun getAllUser(): List<User>
 

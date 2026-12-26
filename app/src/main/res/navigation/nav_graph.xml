@@ -62,12 +62,12 @@
 
     <fragment
         android:id="@+id/taskListFragment"
-        android:name="com.cscorner.teamtask.presentation.admin.teams.TeamListFragment"
+        android:name="com.cscorner.taskmenager.persentation.admin.task.TaskListFragment"
         android:label="Tasks" />
 
     <fragment
         android:id="@+id/taskDetailsFragment"
-        android:name="com.cscorner.teamtask.presentation.admin.teams.TeamDetailsFragment"
+        android:name="com.cscorner.taskmenager.persentation.admin.task.TaskDetailsFragment"
         android:label="Task Details" />
 
     <fragment

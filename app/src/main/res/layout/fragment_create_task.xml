@@ -99,6 +99,7 @@
                 android:id="@+id/radioMedium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:checked="true"
                 android:text="Medium"/>
 
             <RadioButton
@@ -110,12 +111,6 @@
         </RadioGroup>
 
 
-        <Spinner
-            android:id="@+id/spinnerFrequency"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:entries="@array/task_frequency" />
-
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -123,6 +118,13 @@
             android:text="Frequency"
             android:textSize="18sp"
             android:textStyle="bold"/>
+
+        <Spinner
+            android:id="@+id/spinnerFrequency"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="6dp"
+            android:entries="@array/task_frequency" />
 
 
         <com.google.android.material.button.MaterialButton

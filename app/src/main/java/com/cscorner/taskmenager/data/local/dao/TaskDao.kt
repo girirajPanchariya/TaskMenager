@@ -39,6 +39,29 @@ interface TaskDao {
         """
         SELECT *
         FROM tasks
+        ORDER BY createdAt DESC
+        """
+    )
+    fun getAllTasks(): Flow<List<Task>>
+
+
+    @Query(
+        """
+        SELECT *
+        FROM tasks
+        WHERE createdBy = :adminId
+        ORDER BY createdAt DESC
+        """
+    )
+    fun getTasksByCreator(
+        adminId: Int
+    ): Flow<List<Task>>
+
+
+    @Query(
+        """
+        SELECT *
+        FROM tasks
         WHERE assignedTo = :userId
         ORDER BY createdAt DESC
         """

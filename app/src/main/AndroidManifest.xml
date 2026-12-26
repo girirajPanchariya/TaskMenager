@@ -13,9 +13,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TaskMenager">
         <activity
-            android:name=".item_add_member"
-            android:exported="false" />
-        <activity
             android:name=".item_team"
             android:exported="false" /> <!-- Login Screen -->
         <activity

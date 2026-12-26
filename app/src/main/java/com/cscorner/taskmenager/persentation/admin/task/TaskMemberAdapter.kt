@@ -16,12 +16,18 @@ class TaskMemberAdapter(
     private var users =
         emptyList<User>()
 
+    private val selectedIds =
+        mutableSetOf<Int>()
+
 
     fun submitList(
         newUsers: List<User>
     ) {
 
         users = newUsers
+
+        val validIds = newUsers.map { it.id }.toSet()
+        selectedIds.retainAll(validIds)
 
         notifyDataSetChanged()
     }
@@ -83,13 +89,19 @@ class TaskMemberAdapter(
 
 
             binding.checkMember.isChecked =
-                false
+                selectedIds.contains(user.id)
 
 
             binding.checkMember
                 .setOnCheckedChangeListener {
                         _,
                         checked ->
+
+                    if (checked) {
+                        selectedIds.add(user.id)
+                    } else {
+                        selectedIds.remove(user.id)
+                    }
 
                     onSelectionChanged(
                         user,

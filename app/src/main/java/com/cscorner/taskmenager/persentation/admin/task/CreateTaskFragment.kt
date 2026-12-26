@@ -10,11 +10,11 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cscorner.teamtask.data.local.AppDatabase
-
 import androidx.lifecycle.lifecycleScope
 import com.cscorner.taskmenager.data.reposetory.MemberReposotory
 import com.cscorner.taskmenager.data.reposetory.TaskRepository
 import com.cscorner.taskmenager.databinding.FragmentCreateTaskBinding
+import com.cscorner.taskmenager.perference.SessionManager
 import kotlinx.coroutines.launch
 
 class CreateTaskFragment : Fragment() {
@@ -90,6 +90,12 @@ class CreateTaskFragment : Fragment() {
             return
         }
 
+
+        val database = AppDatabase.getDatabase(requireContext())
+        viewLifecycleOwner.lifecycleScope.launch {
+            val team = database.teamDao().getTeamById(teamId)
+            binding.tvTeamName.text = team?.teamName ?: "Team #$teamId"
+        }
 
         setupMemberList(
             teamId
@@ -241,14 +247,19 @@ class CreateTaskFragment : Fragment() {
                 )
 
 
-        /*
-         * Temporary admin ID.
-         *
-         * Later we will get this from
-         * SessionManager.
-         */
-        val adminId = 1
+        val sessionManager = SessionManager(requireContext())
+        val adminId = sessionManager.getUserId()
 
+        if (adminId == -1) {
+            Toast.makeText(
+                requireContext(),
+                "Session expired. Please login again.",
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+
+        binding.btnCreateTask.isEnabled = false
 
         viewModel.createTask(
 
@@ -278,6 +289,8 @@ class CreateTaskFragment : Fragment() {
             .observe(
                 viewLifecycleOwner
             ) { result ->
+
+                binding.btnCreateTask.isEnabled = true
 
                 result.onSuccess {
 
